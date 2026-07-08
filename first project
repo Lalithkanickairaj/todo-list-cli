@@ -1,0 +1,67 @@
+todo_list = []
+
+while True:
+    print("\n=== TO-DO LIST CLI ===")
+    print("1. [C]reate Task")
+    print("2. [R]ead Tasks")
+    print("3. [U]pdate Task (Mark Complete)")
+    print("4. [D]elete Task")    
+    choice = input("\nChoose an option (1-5): ").strip()
+
+    # 1. CREATE (Add a new task)
+    if choice == "1":
+        title = input("Enter task description: ").strip()
+        if title == "":
+            print("⚠️ Task description cannot be empty!")
+        else:
+            # We save each task as a simple dictionary
+            new_task = {"title": title, "status": "Pending"}
+            todo_list.append(new_task)
+            print(f"👍 Added: '{title}'")
+
+    # 2. READ (View all tasks)
+    elif choice == "2":
+        if len(todo_list) == 0:
+            print("\n📭 Your list is completely empty!")
+        else:
+            print("\n--- CURRENT TASKS ---")
+            for idx, task in enumerate(todo_list):
+                print(f"{idx + 1}. {task['title']} [{task['status']}]")
+
+    # 3. UPDATE (Change a task's status)
+    elif choice == "3":
+        if len(todo_list) == 0:
+            print("\n📭 No tasks to update.")
+        else:
+            try:
+                num = int(input("Enter task number to complete: ")) - 1
+                if 0 <= num < len(todo_list):
+                    todo_list[num]["status"] = "Done"
+                    print("\n🎉 Task marked as Done!")
+                else:
+                    print("⚠️ Invalid task number.")
+            except ValueError:
+                print("⚠️ Please enter a valid number.")
+
+    # 4. DELETE (Remove a task)
+    elif choice == "4":
+        if len(todo_list) == 0:
+            print("\n📭 No tasks to delete.")
+        else:
+            try:
+                num = int(input("Enter task number to delete: ")) - 1
+                if 0 <= num < len(todo_list):
+                    removed = todo_list.pop(num)
+                    print(f"\n🗑️ Deleted: '{removed['title']}'")
+                else:
+                    print("⚠️ Invalid task number.")
+            except ValueError:
+                print("⚠️ Please enter a valid number.")
+
+    # 5. EXIT
+    elif choice == "5":
+        print("\nGoodbye!")
+        break
+
+    else:
+        print("\n⚠️ Invalid choice. Please pick 1 to 5.") 
